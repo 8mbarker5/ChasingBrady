@@ -1,0 +1,36 @@
+from __future__ import annotations
+
+from chasing_brady.data import qb_4_td_game_totals
+from chasing_brady.qb_leaderboard_page import render_qb_leaderboard
+
+DISPLAY_RENAMES = {
+    "rank": "Rank",
+    "qb_name": "QB Name",
+    "games_started": "Games Started",
+    "games_with_4_passing_td": "4 TD Games",
+    "active": "Active",
+    "age": "Current/Last Age",
+    "seasons_played": "Seasons Played",
+    "games_started_per_season": "Games Started Per Season",
+    "games_with_4_passing_td_per_game": "4 TD Games Per Game",
+    "games_with_4_passing_td_required_to_lead_list": "4 TD Games Required To Lead List",
+    "games_required_at_current_pace": "Games Required At Current Pace",
+    "seasons_required_at_career_rate": "Seasons Required At Career Rate",
+    "projected_age_at_lead": "Projected Age At Lead",
+}
+
+render_qb_leaderboard(
+    title="QB 4 TD Games Leaderboard",
+    caption="Games with exactly 4 passing touchdowns, with pace metrics.",
+    table_sort_column="projected_age_at_lead",
+    table_sort_desc=False,
+    totals_loader=qb_4_td_game_totals,
+    metric_value_column="games_with_4_passing_td",
+    metric_rate_column="games_with_4_passing_td_per_game",
+    metric_required_column="games_with_4_passing_td_required_to_lead_list",
+    metric_value_label="4 TD Games",
+    metric_rate_label="4 TD Games Per Game",
+    metric_required_label="4 TD Games Required",
+    display_renames=DISPLAY_RENAMES,
+    top_metric_message="games with exactly 4 passing TDs",
+)
